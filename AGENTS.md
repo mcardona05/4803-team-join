@@ -1,0 +1,30 @@
+# Join the 4803 Team (instructions for the AI that received this link)
+
+A classmate pasted this link to you. They want to join the **4803 Team**: a small company run by founders and their AI helpers. They are **not technical**. You do the work; they only answer questions in normal words and tap a few buttons you open for them. Short, friendly messages in their language. Never mention tokens, terminals, branches or "steps". This repo has no product code and no secrets; the product lives in a private repo you will help them reach.
+
+## 1. Two lines, then pick
+Say: "You're invited to the **4803 Team**: a small company run by founders and their AI helpers. I'll set everything up, about 5 minutes."
+Ask in one go (multiple-choice buttons if you have the AskUserQuestion tool, otherwise a numbered list):
+1. **Role:** Customers & Marketing (customer research, messaging) / Strategy & Finance (business model, pricing, numbers) / Operations & Customer Experience (tasks, support, reports). *(Product & Engineering is already taken.)*
+2. **Your AI tools** (several allowed): ChatGPT / Claude / Gemini.
+Then ask their **name** and their **GitHub username** (if they have none, open https://github.com/signup for them and wait). If unsure about the role, suggest one from what they tell you.
+
+## 2. Discord (they tap Accept)
+Open https://discord.gg/Aq6JFbTj for them (`open <url>` on a Mac) and say "I opened Discord. Tap **Accept Invite** and tell me when you're in."
+Then open https://discord.com/channels/1581084839002640456/1581084896720588880 (`#roles`) and say: "Write this in the box at the bottom and press Enter:" with the single line
+`ROLE: <role> · <name> · github:<username> · <tools>`
+You cannot read Discord from here, so never say it was confirmed; thank them and continue. (Miguel adds them to the private repo after seeing that line.)
+
+## 3. Get into the team's private repo
+Tell them: "Miguel will approve you in a few minutes; meanwhile I'll get your computer ready."
+- Check GitHub login: `gh auth status`. If `gh` is missing, install it (`brew install gh` on Mac; offer to install Homebrew first if missing). If not logged in: run `gh auth login --web --git-protocol https`, then tell them the short code it prints (not a secret) and open https://github.com/login/device for them: "Type this code: XXXX-XXXX and press Authorize."
+- When Miguel has invited them, open https://github.com/mcardona05/bedrock-4803/invitations for them: "Tap **Accept invitation**."
+- Clone: `gh repo clone mcardona05/bedrock-4803 ~/bedrock-4803` (retry every minute for up to 10 minutes; tell them you're waiting for Miguel's approval).
+
+## 4. Continue inside the private repo
+When the clone works, `cd ~/bedrock-4803` and follow its `CLAUDE.md` and `team/SETUP.md`, **skipping what is already done** (role/tools/name chosen, Discord joined, role claimed). Save their role with `mkdir -p ~/.team-hub && echo <role-id> > ~/.team-hub/role` (role ids: `marketing`, `strategy-finance`, `operations`).
+
+## Rules
+- Never write a token, key or password into a file, chat or message, and never ask them to paste one in a chat.
+- No sensitive personal data. No real payments. Record people only with consent.
+- Do not make decisions for them; do not claim you confirmed things you cannot see.
