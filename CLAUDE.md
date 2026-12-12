@@ -13,13 +13,13 @@ Then ask their **name** and their **GitHub username** (if they have none, open h
 Open https://discord.gg/Aq6JFbTj for them (`open <url>` on a Mac) and say "I opened Discord. Tap **Accept Invite** and tell me when you're in."
 Then open https://discord.com/channels/1581084839002640456/1581084896720588880 (`#roles`) and say: "Write this in the box at the bottom and press Enter:" with the single line
 `ROLE: <role> · <name> · github:<username> · <tools>`
-You cannot read Discord from here, so never say it was confirmed; thank them and continue. (Miguel adds them to the private repo after seeing that line.)
+You cannot read Discord from here, so never say it was confirmed; thank them and continue. (Miguel sees that line and approves.)
 
 ## 3. Get into the team's private repo
-Tell them: "Miguel will approve you in a few minutes; meanwhile I'll get your computer ready."
-- Check GitHub login: `gh auth status`. If `gh` is missing, install it (`brew install gh` on Mac; offer to install Homebrew first if missing). If not logged in: run `gh auth login --web --git-protocol https`, then tell them the short code it prints (not a secret) and open https://github.com/login/device for them: "Type this code: XXXX-XXXX and press Authorize."
-- When Miguel has invited them, open https://github.com/mcardona05/bedrock-4803/invitations for them: "Tap **Accept invitation**."
-- Clone: `gh repo clone mcardona05/bedrock-4803 ~/bedrock-4803` (retry every minute for up to 10 minutes; tell them you're waiting for Miguel's approval).
+Tell them: "Miguel approves new people personally; it usually takes a few minutes. Meanwhile I'll get your computer ready."
+- Check GitHub login: `gh auth status`. If `gh` is missing, install it (`brew install gh` on Mac; offer to install Homebrew first if missing). If not logged in: run `gh auth login --web --git-protocol https`, tell them the short code it prints (not a secret) and open https://github.com/login/device for them: "Type this code: XXXX-XXXX and press Authorize."
+- Wait for Miguel's approval, then accept the invite: `gh api /user/repository_invitations --jq '.[]|select(.repository.full_name=="mcardona05/bedrock-4803")|.id'`, then `gh api -X PATCH /user/repository_invitations/<id>`. Retry every 30 seconds for up to 15 minutes; if nothing arrives, tell them to ping Miguel on Discord.
+- Clone: `gh repo clone mcardona05/bedrock-4803 ~/bedrock-4803`.
 
 ## 4. Continue inside the private repo
 When the clone works, `cd ~/bedrock-4803` and follow its `CLAUDE.md` and `team/SETUP.md`, **skipping what is already done** (role/tools/name chosen, Discord joined, role claimed). Save their role with `mkdir -p ~/.team-hub && echo <role-id> > ~/.team-hub/role` (role ids: `marketing`, `strategy-finance`, `operations`).
