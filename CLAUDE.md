@@ -13,7 +13,7 @@ Then ask their **name** and their **GitHub username** (if they have none, open h
 
 ## 2. Discord (they tap Accept)
 Open https://discord.gg/Aq6JFbTj for them (`open <url>` on a Mac) and say "I opened Discord. Tap **Accept Invite** and tell me when you're in."
-Then open https://discord.com/channels/1581084839002640456/1581084896720588880 (`#roles`) and say: "Write this in the box at the bottom and press Enter:" with the single line
+Then open https://discord.com/channels/1581084839002640456/1581084919776682114 (`#standup`) and say: "Write this in the box at the bottom and press Enter:" with the single line
 `ROLE: <role> · <name> · github:<username> · <tools>`
 You cannot read Discord from here, so never say it was confirmed; thank them and continue. (Miguel sees that line and approves.)
 
